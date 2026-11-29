@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import AdminShell from '@/components/layout/admin/AdminShell';
 import { requireAdmin } from '@/lib/auth/require.admin';
 import { SIDEBAR_COOKIE } from '@/config/admin.config';
+import AdminInitializer from '@/features/admin/components/AdminInitializer';
 
 export const metadata: Metadata = {
     title: { default: 'Admin', template: '%s · Admin' },
@@ -24,13 +25,15 @@ async function AdminGate({ children }: { children: ReactNode }) {
     const defaultCollapsed = cookieStore.get(SIDEBAR_COOKIE)?.value === '1';
 
     return (
-        <AdminShell
-            user={{ name: 'Sachin Mishra Soni', role: 'Owner' }}
-            badges={{ messages: 0 }}
-            defaultCollapsed={defaultCollapsed}
-        >
-            {children}
-        </AdminShell>
+        <AdminInitializer>
+            <AdminShell
+                user={{ name: 'Sachin Mishra Soni', role: 'Owner' }}
+                badges={{ messages: 0 }}
+                defaultCollapsed={defaultCollapsed}
+            >
+                {children}
+            </AdminShell>
+        </AdminInitializer>
     );
 }
 

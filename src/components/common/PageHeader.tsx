@@ -34,14 +34,14 @@ const PageHeader: React.FC<PageHeaderProps> = ({
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 items-start gap-3">
                 {showBackButton && (
                     <Button
                         type="button"
                         variant="outline"
                         size="icon"
                         onClick={handleBack}
-                        className="size-9 shrink-0"
+                        className="shrink-0"
                         aria-label={backLabel}
                     >
                         <FiArrowLeft className="size-4" />
