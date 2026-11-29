@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
 import { CATEGORY_OPTIONS, PROJECT_TYPE_OPTIONS, STATUS_OPTIONS } from "../../../projects.constants";
+import FormSection from "@/components/common/FormSection";
 
 interface Props {
     projectId?: string;
@@ -43,7 +43,7 @@ const BasicInformationSection = ({ projectId }: Props) => {
     };
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiInfo}
             title="Basic Information"
             description="Add the core details about your project."
@@ -185,7 +185,7 @@ const BasicInformationSection = ({ projectId }: Props) => {
                     )}
                 />
             </div>
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

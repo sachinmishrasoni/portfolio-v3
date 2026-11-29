@@ -21,14 +21,6 @@ const projectsCollection = collection(db, COLLECTION_NAME);
 // Fields managed by Firestore / the service, never supplied by callers
 export type ProjectInput = Omit<Project, "id" | "projectId" | "createdAt" | "updatedAt">;
 
-// Convert Firestore timestamps into serializable ISO strings.
-function toISOString(value: unknown): string | undefined {
-    if (value instanceof Timestamp) return value.toDate().toISOString();
-    if (value instanceof Date) return value.toISOString();
-    if (typeof value === "string") return value;
-    return undefined; // e.g. pending serverTimestamp
-}
-
 // Convert Firestore timestamps into Date objects
 function toDate(value: unknown): Date | undefined {
     if (value instanceof Timestamp) return value.toDate();

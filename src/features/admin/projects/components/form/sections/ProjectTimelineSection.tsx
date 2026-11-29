@@ -7,8 +7,8 @@ import { FiCalendar } from "react-icons/fi";
 import { DateField } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
 import { formatDateInput } from "@/lib/utils/date.utils";
+import FormSection from "@/components/common/FormSection";
 
 
 const parseDate = (value: string) => {
@@ -68,7 +68,7 @@ const ProjectTimelineSection = () => {
     const duration = getDuration(startDate, endDate);
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiCalendar}
             title="Project Timeline"
             description="Specify your project working period."
@@ -133,7 +133,7 @@ const ProjectTimelineSection = () => {
                     </div>
                 )}
             </div>
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

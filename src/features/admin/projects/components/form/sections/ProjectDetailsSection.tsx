@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
+import FormSection from "@/components/common/FormSection";
 
 const TECH_OPTIONS: SelectOption[] = [
     { value: "nextjs", label: "Next.js" },
@@ -35,7 +35,7 @@ const ProjectDetailsSection = () => {
     } = useFormContext<ProjectFormInput>();
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiLayers}
             title="Project Details"
             description="Add technologies, features and your contribution."
@@ -147,7 +147,7 @@ const ProjectDetailsSection = () => {
                     />
                 )}
             />
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

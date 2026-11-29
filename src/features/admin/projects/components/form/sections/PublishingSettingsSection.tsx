@@ -5,21 +5,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import { FiSettings } from "react-icons/fi";
 
 import { TextField } from "@/components/ui/forms";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
 import SettingSwitch from "@/components/common/SettingSwitch";
-
-interface StatusSwitchProps {
-    id: string;
-    label: string;
-    description: string;
-    checked: boolean;
-    onCheckedChange: (checked: boolean) => void;
-    disabled?: boolean;
-}
+import FormSection from "@/components/common/FormSection";
 
 const PublishingSettingsSection = () => {
     const {
@@ -28,7 +17,7 @@ const PublishingSettingsSection = () => {
     } = useFormContext<ProjectFormInput>();
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiSettings}
             title="Publishing Settings"
             description="Control how this project appears on your portfolio."
@@ -96,7 +85,7 @@ const PublishingSettingsSection = () => {
                 </div>
 
             </div>
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
+import FormSection from "@/components/common/FormSection";
 
 const ProjectSEOSection = () => {
     const {
@@ -19,7 +19,7 @@ const ProjectSEOSection = () => {
     } = useFormContext<ProjectFormInput>();
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiSearch}
             title="SEO Settings"
             description="Optimize your project page for search engines."
@@ -64,7 +64,7 @@ const ProjectSEOSection = () => {
                     />
                 )}
             />
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

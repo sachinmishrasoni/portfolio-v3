@@ -7,7 +7,7 @@ import { FiLink } from "react-icons/fi";
 import { TextField } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
+import FormSection from "@/components/common/FormSection";
 
 const ProjectLinksSection = () => {
     const {
@@ -16,7 +16,7 @@ const ProjectLinksSection = () => {
     } = useFormContext<ProjectFormInput>();
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiLink}
             title="Project Links"
             description="Add live demo and source code links."
@@ -60,7 +60,7 @@ const ProjectLinksSection = () => {
                     )}
                 />
             {/* </div> */}
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

@@ -7,9 +7,9 @@ import { FiImage, FiLink } from "react-icons/fi";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ProjectFormInput } from "../../../../project.schema";
 
-import ProjectFormSection from "../../ProjectFormSection";
 import ProjectImageUpload from "./ProjectImageUpload";
 import ProjectImageUrls from "./ProjectImageUrls";
+import FormSection from "@/components/common/FormSection";
 
 const ProjectMediaSection = () => {
     const { watch, setValue } = useFormContext<ProjectFormInput>();
@@ -25,7 +25,7 @@ const ProjectMediaSection = () => {
     };
 
     return (
-        <ProjectFormSection icon={FiImage} title="Project Media" description="Upload project images or provide external image URLs.">
+        <FormSection icon={FiImage} title="Project Media" description="Upload project images or provide external image URLs.">
             <Tabs value={mediaMode} onValueChange={handleMediaModeChange} className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="image" className="gap-2">
@@ -46,7 +46,7 @@ const ProjectMediaSection = () => {
                     <ProjectImageUrls />
                 </TabsContent>
             </Tabs>
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

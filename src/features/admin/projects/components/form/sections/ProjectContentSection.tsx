@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/forms";
 
 import type { ProjectFormInput } from "../../../project.schema";
-import ProjectFormSection from "../ProjectFormSection";
+import FormSection from "@/components/common/FormSection";
 
 const ProjectContentSection = () => {
     const {
@@ -19,7 +19,7 @@ const ProjectContentSection = () => {
     } = useFormContext<ProjectFormInput>();
 
     return (
-        <ProjectFormSection
+        <FormSection
             icon={FiFileText}
             title="Project Content"
             description="Describe your project and its purpose."
@@ -64,7 +64,7 @@ const ProjectContentSection = () => {
                     />
                 )}
             />
-        </ProjectFormSection>
+        </FormSection>
     );
 };
 

@@ -4,21 +4,21 @@
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 
-interface ProjectFormSectionProps {
+interface FormSectionProps {
     icon: IconType;
     title: string;
-    description: string;
+    description?: string;
     children: ReactNode;
     className?: string;
 }
 
-const ProjectFormSection = ({
+const FormSection = ({
     icon: Icon,
     title,
     description,
     children,
     className = "",
-}: ProjectFormSectionProps) => {
+}: FormSectionProps) => {
     return (
         <section
             className={`rounded-2xl border border-border bg-card p-3 ${className}`}
@@ -28,14 +28,16 @@ const ProjectFormSection = ({
                     <Icon size={18} />
                 </div>
 
-                <div>
+                <div className="min-w-0 space-y-1">
                     <h3 className="text-sm font-semibold text-foreground">
                         {title}
                     </h3>
 
-                    <p className="text-xs text-muted-foreground">
-                        {description}
-                    </p>
+                    {description && (
+                        <p className="text-xs text-muted-foreground">
+                            {description}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -46,4 +48,4 @@ const ProjectFormSection = ({
     );
 };
 
-export default ProjectFormSection;
+export default FormSection;
