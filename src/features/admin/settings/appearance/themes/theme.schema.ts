@@ -44,15 +44,6 @@ const themeBaseSchema = z.object({
         .min(3, "Theme name must be at least 3 characters")
         .max(50, "Theme name cannot exceed 50 characters"),
 
-    slug: z.string()
-        .trim()
-        .min(3, "Slug must be at least 3 characters")
-        .max(60, "Slug cannot exceed 60 characters")
-        .regex(
-            /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-            "Only lowercase letters, numbers and hyphens are allowed"
-        ),
-
     description: z.string()
         .trim()
         .max(200, "Description cannot exceed 200 characters")

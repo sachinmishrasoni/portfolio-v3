@@ -58,9 +58,9 @@ export interface ThemePreset {
 
 export type CreateThemePresetInput = Omit<
     ThemePreset,
-    "id" | "createdAt" | "updatedAt"
+    "id" | "slug" | "createdAt" | "updatedAt"
 >;
 
 export type UpdateThemePresetInput = Partial<
-    Omit<ThemePreset, "id" | "createdAt" | "updatedAt">
+    Omit<ThemePreset, "id" | "slug" | "createdAt" | "updatedAt">
 >;

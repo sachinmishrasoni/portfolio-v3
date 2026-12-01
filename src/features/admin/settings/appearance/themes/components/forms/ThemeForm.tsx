@@ -140,26 +140,6 @@ const ThemeForm = ({
                                 />
 
                                 <Controller
-                                    name="slug"
-                                    control={control}
-                                    render={({ field, fieldState }) => (
-                                        <TextField
-                                            variant="outlined"
-                                            id="theme-slug"
-                                            name={field.name}
-                                            label="Theme Slug"
-                                            placeholder="ocean-blue"
-                                            required
-                                            value={field.value}
-                                            onChange={field.onChange}
-                                            onBlur={field.onBlur}
-                                            disabled={isSubmitting}
-                                            error={fieldState.error?.message}
-                                        />
-                                    )}
-                                />
-
-                                <Controller
                                     name="description"
                                     control={control}
                                     render={({ field, fieldState }) => (

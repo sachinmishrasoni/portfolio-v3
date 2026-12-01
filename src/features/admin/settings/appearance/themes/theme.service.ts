@@ -6,14 +6,14 @@ import {
     doc,
     getDoc,
     getDocs,
-    query,
     serverTimestamp,
     Timestamp,
     updateDoc,
-    where,
 } from "firebase/firestore";
 
 import { db } from "@/lib/firebase/client";
+import { generateUniqueSlug } from "@/lib/utils/slug.utils";
+import { checkUniqueField } from "@/lib/utils/firestore.utils";
 
 import { createThemeSchema } from "./theme.schema";
 
@@ -26,7 +26,11 @@ import type {
 const THEME_COLLECTION = "theme-presets";
 const themeCollection = collection(db, THEME_COLLECTION);
 
-const mapTheme = (id: string, data: Record<string, unknown>): ThemePreset => ({
+// Map Firestore document
+const mapTheme = (
+    id: string,
+    data: Record<string, unknown>
+): ThemePreset => ({
     ...(data as Omit<ThemePreset, "id" | "createdAt" | "updatedAt">),
     id,
     createdAt:
@@ -39,24 +43,40 @@ const mapTheme = (id: string, data: Record<string, unknown>): ThemePreset => ({
             : new Date(),
 });
 
-// Check slug uniqueness
-const checkThemeSlug = async (slug: string, excludeId?: string): Promise<boolean> => {
-    const slugQuery = query(themeCollection, where("slug", "==", slug));
-    const snapshot = await getDocs(slugQuery);
+// Validate unique theme name
+const validateUniqueThemeName = async (
+    name: string,
+    excludeId?: string
+): Promise<void> => {
+    const isUnique = await checkUniqueField(
+        THEME_COLLECTION,
+        "nameLowercase",
+        name.trim().toLowerCase(),
+        excludeId
+    );
 
-    return snapshot.docs.some((themeDoc) => themeDoc.id !== excludeId);
+    if (!isUnique) {
+        throw new Error("A theme with this name already exists.");
+    }
 };
 
 // Create Theme
-export const createTheme = async (data: CreateThemePresetInput): Promise<string> => {
+export const createTheme = async (
+    data: CreateThemePresetInput
+): Promise<string> => {
     const validatedData = createThemeSchema.parse(data);
 
-    if (await checkThemeSlug(validatedData.slug)) {
-        throw new Error("A theme with this slug already exists.");
-    }
+    await validateUniqueThemeName(validatedData.name);
+
+    const slug = await generateUniqueSlug(
+        THEME_COLLECTION,
+        validatedData.name
+    );
 
     const docRef = await addDoc(themeCollection, {
         ...validatedData,
+        nameLowercase: validatedData.name.trim().toLowerCase(),
+        slug,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
     });
@@ -73,9 +93,10 @@ export const getThemes = async (): Promise<ThemePreset[]> => {
     );
 };
 
-
 // Get Theme By ID
-export const getThemeById = async (themeId: string): Promise<ThemePreset | null> => {
+export const getThemeById = async (
+    themeId: string
+): Promise<ThemePreset | null> => {
     const docRef = doc(db, THEME_COLLECTION, themeId);
     const snapshot = await getDoc(docRef);
 
@@ -85,7 +106,6 @@ export const getThemeById = async (themeId: string): Promise<ThemePreset | null>
 };
 
 // Update Theme
-
 export const updateTheme = async (
     themeId: string,
     data: UpdateThemePresetInput
@@ -113,25 +133,33 @@ export const updateTheme = async (
     // Validate complete theme data
     const validatedData = createThemeSchema.parse(mergedData);
 
-    // Check duplicate slug
-    if (await checkThemeSlug(validatedData.slug, themeId)) {
-        throw new Error("A theme with this slug already exists.");
-    }
+    // Check name uniqueness, excluding the current theme
+    await validateUniqueThemeName(validatedData.name, themeId);
 
-    const { light, dark, ...rest } = validatedData;
+    // Generate a new slug only when the theme name changes
+    const slug =
+        validatedData.name.trim() !== existingTheme.name.trim()
+            ? await generateUniqueSlug(
+                THEME_COLLECTION,
+                validatedData.name,
+                themeId
+            )
+            : existingTheme.slug;
 
     const docRef = doc(db, THEME_COLLECTION, themeId);
 
     await updateDoc(docRef, {
-        ...rest,
-        light,
-        dark,
+        ...validatedData,
+        nameLowercase: validatedData.name.trim().toLowerCase(),
+        slug,
         updatedAt: serverTimestamp(),
     });
 };
 
 // Delete Theme
-export const deleteTheme = async (themeId: string): Promise<void> => {
+export const deleteTheme = async (
+    themeId: string
+): Promise<void> => {
     const existingTheme = await getThemeById(themeId);
 
     if (!existingTheme) {
@@ -147,24 +175,17 @@ export const deleteTheme = async (themeId: string): Promise<void> => {
 };
 
 // Duplicate Theme
-export const duplicateTheme = async (themeId: string): Promise<string> => {
+export const duplicateTheme = async (
+    themeId: string
+): Promise<string> => {
     const existingTheme = await getThemeById(themeId);
 
     if (!existingTheme) {
         throw new Error("Theme not found.");
     }
 
-    const baseSlug = `${existingTheme.slug}-copy`;
-    let slug = baseSlug;
-    let count = 1;
-
-    while (await checkThemeSlug(slug)) {
-        slug = `${baseSlug}-${count++}`;
-    }
-
     const duplicateData: CreateThemePresetInput = {
         name: `${existingTheme.name} Copy`,
-        slug,
         description: existingTheme.description,
         light: existingTheme.light,
         dark: existingTheme.dark,
