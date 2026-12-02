@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  allowedDevOrigins: ["192.168.1.11", "192.168.1.54"],
+  allowedDevOrigins: ["192.168.1.17", "192.168.1.54"],
   serverExternalPackages: ["firebase-admin"],
   images: {
     remotePatterns: [

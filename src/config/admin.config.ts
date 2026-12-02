@@ -98,6 +98,15 @@ export const ADMIN_NAV: NavMenuItem[] = [
         type: 'group',
         id: 'system',
         label: 'System',
-        children: [{ id: 'settings', label: 'Settings', href: `${ADMIN_BASE}/settings`, icon: LuSettings }],
+        children: [
+            {
+                id: 'settings',
+                label: 'Settings',
+                icon: LuSettings,
+                children: [
+                    { id: 'settings-appearance', label: 'Appearance', href: `${ADMIN_BASE}/settings/appearance`, icon: LuSparkles },
+                    { id: 'settings-account', label: 'Account', href: `${ADMIN_BASE}/settings/account`, icon: LuUserRound },
+                ],
+            }],
     },
 ];

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/lib/fonts";
 import "../styles/globals.css";
-import ThemeProvider from "@/providers/ThemeProvider";
 import { SITE_CONFIG } from "@/config/site.config";
-import { Toaster } from "@/components/ui/sonner";
-import SitePreloader from "@/components/common/SitePreloader";
-import QueryProvider from "@/providers/QueryProvider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Suspense } from "react";
-import { AlertProvider } from "@/components/common/alert";
+import Providers from "@/providers";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme/theme-bootstrap";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -37,20 +32,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <meta name="theme-color" content="#FAF9FF" />
+        <script
+            dangerouslySetInnerHTML={{
+                __html: THEME_BOOTSTRAP_SCRIPT,
+            }}
+        />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          <QueryProvider>
-            <Suspense fallback={null}>
-              <SitePreloader />
-            </Suspense>
-            <TooltipProvider>
-              {children}
-            </TooltipProvider>
-            <AlertProvider />
-            <Toaster position="top-right" richColors />
-          </QueryProvider>
-        </ThemeProvider>
+         <Providers>{children}</Providers>
       </body>
     </html>
   );
