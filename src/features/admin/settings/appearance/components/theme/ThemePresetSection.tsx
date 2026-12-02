@@ -24,7 +24,7 @@ export default function ThemePresetSection({
             {/* Section Heading */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0">
-                    <h2 className="text-lg font-bold tracking-tight text-foreground">
+                    <h2 className="text-base font-bold tracking-tight text-foreground">
                         Theme Presets
                     </h2>
                     <p className="text-xs text-muted-foreground">
@@ -45,13 +45,16 @@ export default function ThemePresetSection({
 
             {/* Theme Preset Cards */}
             {themes.length > 0 ? (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                     {themes.map((theme) => (
                         <ThemePresetCard
                             key={theme.id}
                             theme={theme}
                             isSelected={selectedThemeId === theme.id}
                             onSelect={onSelect}
+                            onEdit={() => {}}
+                            onDuplicate={() => {}}
+                            onDelete={() => {}}
                         />
                     ))}
                 </div>

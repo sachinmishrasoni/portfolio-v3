@@ -25,11 +25,11 @@ export default function ThemeModeSection({
         <section className="space-y-3">
             {/* Section Heading */}
             <div className="space-y-1">
-                <h2 className="text-lg font-bold tracking-tight text-foreground">
+                <h2 className="text-base font-bold tracking-tight text-foreground">
                     Theme Mode
                 </h2>
 
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                     Choose how your portfolio looks by default.
                 </p>
             </div>
