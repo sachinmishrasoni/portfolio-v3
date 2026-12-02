@@ -1,3 +1,5 @@
+import { DocumentReference } from "firebase/firestore";
+import { ThemePreset } from "./themes/theme.types";
 
 export type AppearanceMode = "light" | "dark" | "system";
 
@@ -20,6 +22,8 @@ export interface AppearanceLayout {
 export interface AppearanceSettings {
     mode: AppearanceMode;
     activeThemeId: string;
+    // activeTheme: DocumentReference<ThemePreset> | null;
+    activeTheme: ThemePreset | null;
     typography: AppearanceTypography;
     layout: AppearanceLayout;
 }

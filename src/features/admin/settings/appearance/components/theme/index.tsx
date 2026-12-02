@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useFormContext } from "react-hook-form";
@@ -12,42 +11,35 @@ import type { AppearanceSettings } from "../../appearance.types";
 interface ThemeTabProps {
     themes: ThemePreset[];
     onCreateTheme: () => void;
+    onSelectTheme: (themeId: string) => void;
 }
 
 export default function ThemeTab({
     themes,
     onCreateTheme,
+    onSelectTheme,
 }: ThemeTabProps) {
     const { watch, setValue } = useFormContext<AppearanceSettings>();
 
     const themeMode = watch("mode");
     const selectedThemeId = watch("activeThemeId");
 
-    const handleModeChange = (mode: AppearanceSettings["mode"]) => {
-        setValue("mode", mode, {
-            shouldDirty: true,
-            shouldTouch: true,
-        });
-    };
-
-    const handleThemeChange = (themeId: string) => {
-        setValue("activeThemeId", themeId, {
-            shouldDirty: true,
-            shouldTouch: true,
-        });
-    };
-
     return (
         <div className="space-y-7">
             <ThemeModeSection
                 value={themeMode}
-                onChange={handleModeChange}
+                onChange={(mode) =>
+                    setValue("mode", mode, {
+                        shouldDirty: true,
+                        shouldTouch: true,
+                    })
+                }
             />
 
             <ThemePresetSection
                 themes={themes}
                 selectedThemeId={selectedThemeId}
-                onSelect={handleThemeChange}
+                onSelect={onSelectTheme}
                 onCreateTheme={onCreateTheme}
             />
         </div>

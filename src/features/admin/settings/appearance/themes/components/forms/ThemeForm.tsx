@@ -33,12 +33,15 @@ import { DEFAULT_DARK_COLORS, DEFAULT_LIGHT_COLORS, DEFAULT_THEME_VALUES } from 
 import ThemeColorForm from "./ThemeColorForm";
 import ThemeFormActions from "./ThemeFormActions";
 import ThemePreview from "../ThemePreview";
+import ImportThemeJsonDrawer from "./ImportThemeJsonDrawer";
 
 interface ThemeFormProps {
     onSubmit: (values: CreateThemePresetInput) => Promise<void> | void;
     onCancel?: () => void;
     initialData?: CreateThemePresetInput;
     isEdit?: boolean;
+    isImportOpen?: boolean;
+    onImportOpenChange?: (open: boolean) => void;
 }
 
 const ThemeForm = ({
@@ -46,6 +49,8 @@ const ThemeForm = ({
     onCancel,
     initialData,
     isEdit = false,
+    isImportOpen = false,
+    onImportOpenChange = () => { },
 }: ThemeFormProps) => {
     const [activeMode, setActiveMode] = useState<ThemeMode>("light");
 
@@ -59,6 +64,7 @@ const ThemeForm = ({
     const {
         control,
         reset,
+        setValue,
         handleSubmit,
         formState: { isSubmitting },
     } = methods;
@@ -99,6 +105,20 @@ const ThemeForm = ({
     const handleFormError = (errors: typeof methods.formState.errors) => {
         console.log("❌ Theme Form Validation Failed");
         console.log("Validation Errors:", errors);
+    };
+
+    const handleImportJson = (values: CreateThemePresetInput) => {
+        // Populate all imported values while retaining the original
+        // default values so React Hook Form can detect the changes.
+        reset(values, { keepDefaultValues: true });
+
+        // Ensure imported changes are reflected in the dirty state.
+        setValue("light.primary", values.light.primary, {
+            shouldDirty: true,
+            shouldValidate: true,
+        });
+
+        setActiveMode("light");
     };
 
     return (
@@ -263,6 +283,12 @@ const ThemeForm = ({
                     onCancel={onCancel}
                 />
             </form>
+
+            <ImportThemeJsonDrawer
+                open={isImportOpen}
+                onOpenChange={onImportOpenChange}
+                onApply={handleImportJson}
+            />
         </FormProvider>
     );
 };

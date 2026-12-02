@@ -4,6 +4,7 @@ import type { AppearanceSettings } from "./appearance.types";
 export const DEFAULT_APPEARANCE_SETTINGS: AppearanceSettings = {
     mode: "system",
     activeThemeId: "",
+    activeTheme: null,
     typography: {
         fontFamily: "Inter",
         fontSize: "medium",
