@@ -182,7 +182,7 @@ export default function ThemePresetCard({
 
             {/* Theme Header */}
             <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0 space-y-1">
+                <div className="min-w-0 space-y-0">
                     <div className="flex flex-wrap items-center gap-2">
                         <h3 className="truncate text-base font-semibold text-foreground leading-relaxed">
                             {theme.name}

@@ -1,12 +1,10 @@
 import { DocumentReference } from "firebase/firestore";
 import { ThemePreset } from "./themes/theme.types";
 
-export type AppearanceMode = "light" | "dark" | "system";
-
+// export type AppearanceMode = "light" | "dark" | "system";
+export type ThemeMode = "light" | "dark" | "system";
 export type FontSize = "small" | "medium" | "large";
-
 export type ContainerWidth = "compact" | "wide" | "full";
-
 export type BorderRadius = "none" | "small" | "medium" | "large";
 
 export interface AppearanceTypography {
@@ -20,9 +18,9 @@ export interface AppearanceLayout {
 }
 
 export interface AppearanceSettings {
-    mode: AppearanceMode;
+    // mode: AppearanceMode;
+    defaultMode: ThemeMode;
     activeThemeId: string;
-    // activeTheme: DocumentReference<ThemePreset> | null;
     activeTheme: ThemePreset | null;
     typography: AppearanceTypography;
     layout: AppearanceLayout;

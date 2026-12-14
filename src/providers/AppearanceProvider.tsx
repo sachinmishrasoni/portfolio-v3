@@ -1,4 +1,67 @@
 
+// "use client";
+
+// import { useEffect } from "react";
+// import { useTheme } from "next-themes";
+
+// import { applyTheme } from "@/lib/theme/apply-theme";
+// import { useAppearanceSettings } from "@/features/admin/settings/appearance/hooks/useAppearanceSettings";
+// import { useThemesQuery } from "@/features/admin/settings/appearance/themes/hooks/theme.queries";
+
+// const APPEARANCE_CACHE_KEY = "portfolio-appearance";
+
+// export default function AppearanceProvider({
+//     children,
+// }: {
+//     children: React.ReactNode;
+// }) {
+//     const { setTheme, resolvedTheme } = useTheme();
+
+//     const { data: settings } = useAppearanceSettings();
+//     const { data: themes = [] } = useThemesQuery();
+
+//     console.log("AppearanceProvider - Settings:", settings);
+
+//     const appearance = settings?.appearance;
+
+//     const activeTheme = themes.find((theme) => theme.id === appearance?.activeThemeId);
+
+//     // Apply saved mode through next-themes
+//     useEffect(() => {
+//         if (!appearance?.mode) return;
+
+//         setTheme(appearance.mode);
+//     }, [appearance?.mode, setTheme]);
+
+//     // Apply theme colors and update local cache
+//     useEffect(() => {
+//         if (!appearance || !activeTheme || !resolvedTheme) return;
+
+//         if (resolvedTheme !== "light" && resolvedTheme !== "dark") {
+//             return;
+//         }
+
+//         // Apply colors
+//         applyTheme(activeTheme, resolvedTheme);
+
+//         // Cache selected theme for next page refresh
+//         try {
+//             localStorage.setItem(
+//                 APPEARANCE_CACHE_KEY,
+//                 JSON.stringify({
+//                     mode: appearance.mode,
+//                     theme: activeTheme,
+//                 })
+//             );
+//         } catch (error) {
+//             console.error("Unable to cache appearance settings:", error);
+//         }
+//     }, [appearance, activeTheme, resolvedTheme]);
+
+//     return <>{children}</>;
+// }
+
+
 "use client";
 
 import { useEffect } from "react";
@@ -6,7 +69,6 @@ import { useTheme } from "next-themes";
 
 import { applyTheme } from "@/lib/theme/apply-theme";
 import { useAppearanceSettings } from "@/features/admin/settings/appearance/hooks/useAppearanceSettings";
-import { useThemesQuery } from "@/features/admin/settings/appearance/themes/hooks/theme.queries";
 
 const APPEARANCE_CACHE_KEY = "portfolio-appearance";
 
@@ -15,48 +77,34 @@ export default function AppearanceProvider({
 }: {
     children: React.ReactNode;
 }) {
-    const { setTheme, resolvedTheme } = useTheme();
+    const { resolvedTheme } = useTheme();
 
     const { data: settings } = useAppearanceSettings();
-    const { data: themes = [] } = useThemesQuery();
-
-    console.log("AppearanceProvider - Settings:", settings);
 
     const appearance = settings?.appearance;
+    const activeTheme = appearance?.activeTheme;
 
-    const activeTheme = themes.find((theme) => theme.id === appearance?.activeThemeId);
-
-    // Apply saved mode through next-themes
     useEffect(() => {
-        if (!appearance?.mode) return;
+        if (!activeTheme || !resolvedTheme) return;
 
-        setTheme(appearance.mode);
-    }, [appearance?.mode, setTheme]);
+        if (resolvedTheme !== "light" && resolvedTheme !== "dark") return;
 
-    // Apply theme colors and update local cache
-    useEffect(() => {
-        if (!appearance || !activeTheme || !resolvedTheme) return;
-
-        if (resolvedTheme !== "light" && resolvedTheme !== "dark") {
-            return;
-        }
-
-        // Apply colors
+        // Apply the selected preset using the visitor's current mode.
         applyTheme(activeTheme, resolvedTheme);
 
-        // Cache selected theme for next page refresh
+        // Cache the applied theme for initial loading if needed.
         try {
             localStorage.setItem(
                 APPEARANCE_CACHE_KEY,
                 JSON.stringify({
-                    mode: appearance.mode,
+                    mode: resolvedTheme,
                     theme: activeTheme,
                 })
             );
         } catch (error) {
             console.error("Unable to cache appearance settings:", error);
         }
-    }, [appearance, activeTheme, resolvedTheme]);
+    }, [activeTheme, resolvedTheme]);
 
     return <>{children}</>;
 }

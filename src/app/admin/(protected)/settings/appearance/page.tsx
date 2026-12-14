@@ -78,8 +78,7 @@ export default function AppearancePage() {
     // Handle theme selection
     const handleThemeSelect = useCallback(
         (themeId: string) => {
-            const selectedTheme: ThemePreset | null =
-                themes.find((theme) => theme.id === themeId) ?? null;
+            const selectedTheme: ThemePreset | null = themes.find((theme) => theme.id === themeId) ?? null;
 
             setValue("activeThemeId", themeId, {
                 shouldDirty: true,
@@ -100,18 +99,10 @@ export default function AppearancePage() {
     const onSubmit = async (data: AppearanceSettings) => {
         try {
             await saveAppearance(data);
-
             reset(data);
-
-            toast.success(
-                "Appearance settings saved successfully."
-            );
+            toast.success("Appearance settings saved successfully.");
         } catch (error) {
-            console.error(
-                "Failed to save appearance settings:",
-                error
-            );
-
+            console.error("Failed to save appearance settings:", error);
             toast.error(
                 error instanceof Error
                     ? error.message
@@ -146,9 +137,6 @@ export default function AppearancePage() {
                 content: (
                     <ThemeTab
                         themes={themes}
-                        onCreateTheme={() => {
-                            // Open existing Theme Preset dialog
-                        }}
                         onSelectTheme={handleThemeSelect}
                     />
                 ),

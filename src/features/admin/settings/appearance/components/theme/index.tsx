@@ -10,18 +10,16 @@ import type { AppearanceSettings } from "../../appearance.types";
 
 interface ThemeTabProps {
     themes: ThemePreset[];
-    onCreateTheme: () => void;
     onSelectTheme: (themeId: string) => void;
 }
 
 export default function ThemeTab({
     themes,
-    onCreateTheme,
     onSelectTheme,
 }: ThemeTabProps) {
     const { watch, setValue } = useFormContext<AppearanceSettings>();
 
-    const themeMode = watch("mode");
+    const themeMode = watch("defaultMode");
     const selectedThemeId = watch("activeThemeId");
 
     return (
@@ -29,7 +27,7 @@ export default function ThemeTab({
             <ThemeModeSection
                 value={themeMode}
                 onChange={(mode) =>
-                    setValue("mode", mode, {
+                    setValue("defaultMode", mode, {
                         shouldDirty: true,
                         shouldTouch: true,
                     })
@@ -40,7 +38,6 @@ export default function ThemeTab({
                 themes={themes}
                 selectedThemeId={selectedThemeId}
                 onSelect={onSelectTheme}
-                onCreateTheme={onCreateTheme}
             />
         </div>
     );

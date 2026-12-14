@@ -5,20 +5,70 @@ import { Plus } from "lucide-react";
 import ThemePresetCard from "./ThemePresetCard";
 import { ThemePreset } from "../../themes/theme.types";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import { useDeleteThemeMutation } from "../../themes/hooks/theme.mutations";
+import { useCallback } from "react";
+import { toast } from "sonner";
+import { alert } from "@/components/common/alert";
 
 interface ThemePresetSectionProps {
     themes: ThemePreset[];
     selectedThemeId: string;
     onSelect: (themeId: string) => void;
-    onCreateTheme: () => void;
 }
 
 export default function ThemePresetSection({
     themes,
     selectedThemeId,
     onSelect,
-    onCreateTheme,
 }: ThemePresetSectionProps) {
+    const router = useRouter();
+
+    const { mutateAsync: deleteTheme, isPending: isDeleting } = useDeleteThemeMutation();
+
+    // Edit Theme
+    const handleEdit = useCallback((theme: ThemePreset) => {
+        router.push(`/admin/settings/themes/${theme.id}/edit`);
+    }, [router]);
+
+    // Delete Theme
+    const handleDelete = useCallback(async (theme: ThemePreset) => {
+        // Prevent deleting the selected theme
+        if (theme.id === selectedThemeId) {
+            toast.warning("You cannot delete the currently selected theme. Select another theme first.");
+            return;
+        }
+
+        // Prevent deleting the default theme
+        if (theme.isDefault) {
+            toast.warning("Default theme cannot be deleted.");
+            return;
+        }
+
+        const confirmed = await alert.confirm({
+            title: "Delete Theme?",
+            description: `Are you sure you want to delete "${theme.name}"? This action cannot be undone.`,
+            confirmText: "Delete",
+            cancelText: "Cancel",
+        });
+
+        if (!confirmed) return;
+
+        try {
+            await deleteTheme(theme.id);
+
+            toast.success("Theme deleted successfully.");
+        } catch (error) {
+            console.error("Delete theme failed:", error);
+
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to delete theme."
+            );
+        }
+    }, [deleteTheme, selectedThemeId]);
+
     return (
         <section className="space-y-4">
             {/* Section Heading */}
@@ -35,7 +85,7 @@ export default function ThemePresetSection({
                     size="sm"
                     variant="outline"
                     type="button"
-                    onClick={onCreateTheme}
+                    onClick={() => router.push("/admin/settings/themes/create")}
                     // className="inline-flex items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
                     startIcon={<Plus size={18} />}
                 >
@@ -52,9 +102,9 @@ export default function ThemePresetSection({
                             theme={theme}
                             isSelected={selectedThemeId === theme.id}
                             onSelect={onSelect}
-                            onEdit={() => {}}
-                            onDuplicate={() => {}}
-                            onDelete={() => {}}
+                            onEdit={handleEdit}
+                            onDelete={handleDelete}
+                            onDuplicate={() => { }}
                         />
                     ))}
                 </div>
