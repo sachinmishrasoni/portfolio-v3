@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -6,6 +5,7 @@ import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 
 import { Button } from "@/components/ui/button";
 import { useThemeTransition } from "@/hooks/useThemeTransition";
+import { setUserMode } from "@/lib/theme/user-mode";
 
 interface ThemeToggleProps {
     className?: string;
@@ -24,6 +24,9 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
         const rect = e.currentTarget.getBoundingClientRect();
 
         const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+
+        // Remember that this visitor chose a mode themselves.
+        setUserMode(nextTheme);
 
         switchTheme(nextTheme, {
             x: rect.left + rect.width / 2,

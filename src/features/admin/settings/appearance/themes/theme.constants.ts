@@ -84,3 +84,6 @@ export const DEFAULT_THEME_VALUES = {
     status: true,
     isDefault: false,
 };
+
+export const USER_THEME_PREFERENCE_KEY = "portfolio-user-theme-mode";
+export const APPEARANCE_CACHE_KEY = "portfolio-appearance";
