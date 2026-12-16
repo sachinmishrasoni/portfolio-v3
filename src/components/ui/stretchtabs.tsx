@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -37,12 +36,15 @@ export type StretchTabItem = {
     disabled?: boolean;
 };
 
+export type StretchTabsSize = "small" | "medium" | "large";
+
 export type StretchTabsProps = {
     items: StretchTabItem[];
     value?: string;
     defaultValue?: string;
     onChange?: (value: string) => void;
     variant?: "pill" | "underline";
+    size?: StretchTabsSize;
     fullWidth?: boolean;
     className?: string;
     listClassName?: string;
@@ -66,6 +68,40 @@ const TRAILING_SPRING = {
 } as const;
 
 const PANEL_OFFSET = 16;
+
+// Size styles
+const SIZE_STYLES: Record<
+    StretchTabsSize,
+    {
+        tab: string;
+        pillList: string;
+        pillIndicator: string;
+        pillTab: string;
+        underlineTab: string;
+    }
+> = {
+    small: {
+        tab: "gap-1.5 text-[11px] [&_svg:not([class*='size-'])]:size-3",
+        pillList: "p-0.5",
+        pillIndicator: "inset-y-0.5",
+        pillTab: "px-2.5 py-1",
+        underlineTab: "px-3 pb-2 pt-1.5",
+    },
+    medium: {
+        tab: "gap-2 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+        pillList: "p-1",
+        pillIndicator: "inset-y-1",
+        pillTab: "px-3 py-1.5",
+        underlineTab: "px-4 pb-3 pt-2",
+    },
+    large: {
+        tab: "gap-2 text-sm [&_svg:not([class*='size-'])]:size-4",
+        pillList: "p-1.5",
+        pillIndicator: "inset-y-1.5",
+        pillTab: "px-4 py-2",
+        underlineTab: "px-5 pb-3.5 pt-2.5",
+    },
+};
 
 // Panel animation
 const panelVariants: Variants = {
@@ -92,6 +128,7 @@ export default function StretchTabs({
     defaultValue,
     onChange,
     variant = "pill",
+    size = "medium",
     fullWidth = false,
     className,
     listClassName,
@@ -100,6 +137,7 @@ export default function StretchTabs({
 }: StretchTabsProps) {
     const baseId = useId();
     const reduceMotion = useReducedMotion();
+    const sizeStyles = SIZE_STYLES[size];
 
     const listRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -335,7 +373,7 @@ export default function StretchTabs({
                     "overscroll-x-contain",
                     "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
                     variant === "pill"
-                        ? "rounded-full border bg-muted/50 p-1"
+                        ? cn("rounded-full border bg-muted/50", sizeStyles.pillList)
                         : "border-b",
                     fullWidth
                         ? "w-full"
@@ -356,7 +394,10 @@ export default function StretchTabs({
                     className={cn(
                         "pointer-events-none absolute left-0",
                         variant === "pill"
-                            ? "inset-y-1 rounded-full bg-primary shadow-sm ring-1 ring-border"
+                            ? cn(
+                                "rounded-full bg-primary shadow-sm ring-1 ring-border",
+                                sizeStyles.pillIndicator
+                            )
                             : "bottom-0 h-0.5 rounded-full bg-primary",
                         indicatorClassName
                     )}
@@ -392,15 +433,16 @@ export default function StretchTabs({
                                 select(item.value)
                             }
                             className={cn(
-                                "relative z-10 inline-flex shrink-0 items-center justify-center gap-2",
-                                "whitespace-nowrap text-xs font-medium",
+                                "relative z-10 inline-flex shrink-0 items-center justify-center",
+                                "whitespace-nowrap font-medium",
                                 "outline-none transition-colors duration-200",
                                 "focus-visible:ring-2 focus-visible:ring-ring/60",
                                 "disabled:pointer-events-none disabled:opacity-40",
                                 "cursor-pointer",
+                                sizeStyles.tab,
                                 variant === "pill"
-                                    ? "rounded-full px-3 py-1.5"
-                                    : "px-4 pb-3 pt-2",
+                                    ? cn("rounded-full", sizeStyles.pillTab)
+                                    : sizeStyles.underlineTab,
                                 fullWidth && "flex-1",
                                 isActive
                                     ? "text-primary-foreground"

@@ -1,38 +1,26 @@
 
 "use client";
 
-import { useState } from "react";
+import { useMemo } from "react";
 import { useForm, FormProvider, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FiInfo, FiSettings, FiSliders } from "react-icons/fi";
+import { Moon, Sun } from "lucide-react";
 
-import {
-    TextareaField,
-    TextField,
-} from "@/components/ui/forms";
-
-import {
-    Tabs,
-    TabsContent,
-    TabsList,
-    TabsTrigger,
-} from "@/components/ui/tabs";
-
+import { TextareaField, TextField } from "@/components/ui/forms";
+import StretchTabs, { type StretchTabItem } from "@/components/ui/stretchtabs";
 import FormSection from "@/components/common/FormSection";
 import SettingSwitch from "@/components/common/SettingSwitch";
 
-import type {
-    CreateThemePresetInput,
-    ThemeColors,
-    ThemeMode,
-} from "../../theme.types";
+import LiveThemePreview from "@/features/admin/settings/appearance/components/preview/LiveThemePreview";
+
+import type { CreateThemePresetInput } from "../../theme.types";
 
 import { createThemeSchema } from "../../theme.schema";
 import { DEFAULT_DARK_COLORS, DEFAULT_LIGHT_COLORS, DEFAULT_THEME_VALUES } from "../../theme.constants";
 
 import ThemeColorForm from "./ThemeColorForm";
 import ThemeFormActions from "./ThemeFormActions";
-import ThemePreview from "../ThemePreview";
 import ImportThemeJsonDrawer from "./ImportThemeJsonDrawer";
 
 interface ThemeFormProps {
@@ -52,8 +40,6 @@ const ThemeForm = ({
     isImportOpen = false,
     onImportOpenChange = () => { },
 }: ThemeFormProps) => {
-    const [activeMode, setActiveMode] = useState<ThemeMode>("light");
-
     const methods = useForm<CreateThemePresetInput>({
         resolver: zodResolver(createThemeSchema),
         defaultValues: initialData ?? DEFAULT_THEME_VALUES,
@@ -69,56 +55,62 @@ const ThemeForm = ({
         formState: { isSubmitting },
     } = methods;
 
-    // Watch selected theme values for live preview
-    const themeName = useWatch({
-        control,
-        name: "name",
-    });
+    // Watch theme values for live preview
+    const themeName = useWatch({ control, name: "name" });
+    const lightColors = useWatch({ control, name: "light" });
+    const darkColors = useWatch({ control, name: "dark" });
 
-    const lightColors = useWatch({
-        control,
-        name: "light",
-    });
+    // Theme color configuration tabs
+    const colorTabItems: StretchTabItem[] = useMemo(() => [
+        {
+            label: "Light Mode",
+            value: "light",
+            icon: <Sun size={15} />,
+            content: (
+                <ThemeColorForm
+                    mode="light"
+                    control={control}
+                    disabled={isSubmitting}
+                />
+            ),
+        },
+        {
+            label: "Dark Mode",
+            value: "dark",
+            icon: <Moon size={15} />,
+            content: (
+                <ThemeColorForm
+                    mode="dark"
+                    control={control}
+                    disabled={isSubmitting}
+                />
+            ),
+        },
+    ], [control, isSubmitting]);
 
-    const darkColors = useWatch({
-        control,
-        name: "dark",
-    });
-
-    // Display only the currently selected mode
-    const activeColors: ThemeColors =
-        activeMode === "light"
-            ? lightColors ?? DEFAULT_LIGHT_COLORS
-            : darkColors ?? DEFAULT_DARK_COLORS;
-
-
+    // Handle form submission
     const handleFormSubmit = async (values: CreateThemePresetInput) => {
-        console.log("Form Values:", values);
         await onSubmit(values);
     };
 
+    // Reset form
     const handleReset = () => {
         reset(initialData ?? DEFAULT_THEME_VALUES);
-        setActiveMode("light");
     };
 
+    // Handle validation errors
     const handleFormError = (errors: typeof methods.formState.errors) => {
-        console.log("❌ Theme Form Validation Failed");
-        console.log("Validation Errors:", errors);
+        console.log("Theme Form Validation Failed:", errors);
     };
 
+    // Handle imported theme JSON
     const handleImportJson = (values: CreateThemePresetInput) => {
-        // Populate all imported values while retaining the original
-        // default values so React Hook Form can detect the changes.
         reset(values, { keepDefaultValues: true });
 
-        // Ensure imported changes are reflected in the dirty state.
         setValue("light.primary", values.light.primary, {
             shouldDirty: true,
             shouldValidate: true,
         });
-
-        setActiveMode("light");
     };
 
     return (
@@ -188,39 +180,11 @@ const ThemeForm = ({
                             title="Theme Color Configuration"
                             description="Configure Light and Dark color palettes for this theme preset."
                         >
-                            <Tabs
-                                value={activeMode}
-                                onValueChange={(value) =>
-                                    setActiveMode(value as ThemeMode)
-                                }
-                                className="w-full"
-                            >
-                                <TabsList className="grid h-11 w-full grid-cols-2">
-                                    <TabsTrigger value="light">
-                                        Light Mode
-                                    </TabsTrigger>
-
-                                    <TabsTrigger value="dark">
-                                        Dark Mode
-                                    </TabsTrigger>
-                                </TabsList>
-
-                                <TabsContent value="light" className="mt-2">
-                                    <ThemeColorForm
-                                        mode="light"
-                                        control={control}
-                                        disabled={isSubmitting}
-                                    />
-                                </TabsContent>
-
-                                <TabsContent value="dark" className="mt-2">
-                                    <ThemeColorForm
-                                        mode="dark"
-                                        control={control}
-                                        disabled={isSubmitting}
-                                    />
-                                </TabsContent>
-                            </Tabs>
+                            <StretchTabs
+                                size="small"
+                                items={colorTabItems}
+                                defaultValue="light"
+                            />
                         </FormSection>
 
                         {/* Additional Settings */}
@@ -266,10 +230,12 @@ const ThemeForm = ({
                     {/* Right: Live Theme Preview */}
                     <div className="min-w-0">
                         <div className="xl:sticky xl:top-6">
-                            <ThemePreview
-                                colors={activeColors}
-                                mode={activeMode}
-                                themeName={themeName || "Theme Preview"}
+                            <LiveThemePreview
+                                theme={{
+                                    name: themeName || "Untitled Theme",
+                                    light: lightColors ?? DEFAULT_LIGHT_COLORS,
+                                    dark: darkColors ?? DEFAULT_DARK_COLORS,
+                                }}
                             />
                         </div>
                     </div>
@@ -284,6 +250,7 @@ const ThemeForm = ({
                 />
             </form>
 
+            {/* Import Theme JSON */}
             <ImportThemeJsonDrawer
                 open={isImportOpen}
                 onOpenChange={onImportOpenChange}

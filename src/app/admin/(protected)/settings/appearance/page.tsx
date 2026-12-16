@@ -166,7 +166,7 @@ export default function AppearancePage() {
 
                 <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
                     <section className="min-w-0">
-                        <StretchTabs items={tabItems} defaultValue="theme" />
+                        <StretchTabs size="small" items={tabItems} defaultValue="theme" />
                     </section>
 
                     <aside className="min-w-0 xl:sticky xl:top-6">
