@@ -155,7 +155,7 @@ export default function ThemePresetCard({ theme, isSelected, onSelect, onEdit, o
                     handleSelect();
                 }
             }}
-            className={`group relative flex w-full max-w-[450px] flex-col overflow-hidden rounded-2xl border-2 p-3 text-left cursor-pointer transition-all duration-200 ${isSelected ? "border-primary bg-primary/5 shadow-sm" : "border-border bg-card hover:border-primary/40 hover:shadow-sm"}`}
+            className={`group relative flex w-full max-w-[450px] flex-col overflow-hidden rounded-xl border-2 p-3 text-left cursor-pointer transition-all duration-200 ${isSelected ? "border-primary bg-primary/5 shadow-sm" : "border-border bg-card hover:border-primary/40 hover:shadow-sm"}`}
         >
             {/* Decorative Background */}
             <div

@@ -33,8 +33,8 @@ import type {
   ProfessionalInfoFormValues,
   SocialInfoFormValues,
 } from "@/features/admin/profile/profile.schema";
-import AsyncContent from "@/components/common/AsyncContent";
 import { INITIAL_PROFILE_DATA } from "@/features/admin/profile/profile.constants";
+import { AsyncState } from "@/components/common/states";
 
 type ProfileFormSubmit =
   | {
@@ -102,7 +102,7 @@ const ProfilePage = () => {
   };
 
   return (
-    <AsyncContent
+    <AsyncState
       isLoading={isLoading}
       isError={isError}
       error={error}
@@ -149,7 +149,7 @@ const ProfilePage = () => {
           isSubmitting={isSubmitting}
         />
       </div>
-    </AsyncContent>
+    </AsyncState>
   );
 };
 

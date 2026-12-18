@@ -3,18 +3,15 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
-
 import PageHeader from "@/components/common/PageHeader";
-import AsyncContent from "@/components/common/AsyncContent";
-
 import ThemeForm from "@/features/admin/settings/appearance/themes/components/forms/ThemeForm";
-
 import type { CreateThemePresetInput } from "@/features/admin/settings/appearance/themes/theme.types";
 import { useUpdateThemeMutation } from "@/features/admin/settings/appearance/themes/hooks/theme.mutations";
 import { useThemeQuery } from "@/features/admin/settings/appearance/themes/hooks/theme.queries";
 import { Button } from "@/components/ui/button";
 import { CiImport } from "react-icons/ci";
 import { useState } from "react";
+import { AsyncState } from "@/components/common/states";
 
 const EditThemePage = () => {
     const router = useRouter();
@@ -53,7 +50,7 @@ const EditThemePage = () => {
     };
 
     return (
-        <AsyncContent
+        <AsyncState
             isLoading={isLoading}
             isError={isError}
             error={error}
@@ -88,7 +85,7 @@ const EditThemePage = () => {
                     />
                 </div>
             )}
-        </AsyncContent>
+        </AsyncState>
     );
 };
 

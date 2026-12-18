@@ -25,6 +25,7 @@ import type { AppearanceSettings } from "@/features/admin/settings/appearance/ap
 import type { ThemePreset } from "@/features/admin/settings/appearance/themes/theme.types";
 
 import { clearUserMode } from "@/lib/theme/user-mode";
+import { AsyncState, EmptyState } from "@/components/common/states";
 
 export default function AppearancePage() {
     const { setTheme } = useTheme();
@@ -121,67 +122,57 @@ export default function AppearancePage() {
             label: "Colors",
             value: "colors",
             icon: <Palette size={15} />,
-            content: <div>Colors</div>,
+            content: <EmptyState message="Colors settings coming soon..." />,
         },
         {
             label: "Typography",
             value: "typography",
             icon: <Type size={15} />,
-            content: <div>Typography</div>,
+            content: <EmptyState message="Typography settings coming soon..." />,
         },
         {
             label: "Layout",
             value: "layout",
             icon: <Layout size={15} />,
-            content: <div>Layout</div>,
+            content: <EmptyState message="Layout settings coming soon..." />,
         },
     ], [themes, handleThemeSelect]);
 
-    // Loading state
-    if (isSettingsLoading || isThemesLoading) {
-        return (
-            <div className="flex min-h-60 items-center justify-center">
-                <p className="text-sm text-muted-foreground">
-                    Loading appearance settings...
-                </p>
-            </div>
-        );
-    }
-
-    // Error state
-    if (isSettingsError || isThemesError) {
-        return (
-            <div className="flex min-h-60 items-center justify-center">
-                <p className="text-sm text-destructive">
-                    Failed to load appearance settings. Please try again.
-                </p>
-            </div>
-        );
-    }
-
     return (
-        <FormProvider {...methods}>
-            <form onSubmit={handleSave} className="space-y-6">
-                <AppearanceHeader />
+        <AsyncState
+            isLoading={isSettingsLoading || isThemesLoading}
+            loadingMessage="Loading appearance settings..."
+            isError={isSettingsError || isThemesError}
+            errorMessage="Failed to load appearance settings. Please try again."
+            emptyMessage="No appearance settings found."
+        >
+            <FormProvider {...methods}>
+                <form onSubmit={handleSave} className="space-y-5">
+                    <AppearanceHeader />
 
-                <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
-                    <section className="min-w-0">
-                        <StretchTabs size="small" items={tabItems} defaultValue="theme" />
-                    </section>
+                    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
+                        <section className="min-w-0">
+                            <StretchTabs
+                                // size="small"
+                                defaultValue="theme"
+                                items={tabItems}
+                            />
+                        </section>
 
-                    <aside className="min-w-0 xl:sticky xl:top-6">
-                        <AppearancePreview />
-                    </aside>
-                </div>
+                        <aside className="min-w-0 xl:sticky xl:top-6">
+                            <AppearancePreview />
+                        </aside>
+                    </div>
 
-                <AppearanceActions
-                    onSave={handleSave}
-                    onReset={handleReset}
-                    onCancel={handleCancel}
-                    isSaving={isSaving}
-                    isDirty={isDirty}
-                />
-            </form>
-        </FormProvider>
+                    <AppearanceActions
+                        onSave={handleSave}
+                        onReset={handleReset}
+                        onCancel={handleCancel}
+                        isSaving={isSaving}
+                        isDirty={isDirty}
+                    />
+                </form>
+            </FormProvider>
+        </AsyncState>
     );
 }

@@ -22,11 +22,11 @@ export default function ThemeModeSection({
     onChange,
 }: ThemeModeSectionProps) {
     return (
-        <section className="space-y-3">
+        <section className="overflow-hidden rounded-xl border bg-card text-card-foreground p-3 space-y-4">
             {/* Section Heading */}
-            <div className="space-y-1">
+            <div className="space-y-0">
                 <h2 className="text-base font-bold tracking-tight text-foreground">
-                    Theme Mode
+                    Default Theme Mode
                 </h2>
 
                 <p className="text-xs text-muted-foreground">

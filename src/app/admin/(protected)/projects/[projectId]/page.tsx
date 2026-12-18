@@ -6,13 +6,13 @@ import PageHeader from "@/components/common/PageHeader";
 import ProjectDetails from "@/features/admin/projects/components/details";
 import { LucideEdit } from "lucide-react";
 import { LuTrash2 } from "react-icons/lu";
-import AsyncContent from "@/components/common/AsyncContent";
 import { useProject } from "@/features/admin/projects/hooks/projects.queries";
 import { useCallback } from "react";
 import { toast } from "sonner";
 import { Project } from "@/features/portfolio/projects/projects.data";
 import { alert } from "@/components/common/alert";
 import { useDeleteProject } from "@/features/admin/projects/hooks/projects.mutations";
+import { AsyncState } from "@/components/common/states";
 
 const ProjectDetailPage = () => {
     const router = useRouter();
@@ -42,7 +42,7 @@ const ProjectDetailPage = () => {
     }, [project, deleteProject, router]);
 
     return (
-        <AsyncContent
+        <AsyncState
             isLoading={isLoading}
             isError={isError}
             error={error}
@@ -80,7 +80,7 @@ const ProjectDetailPage = () => {
 
                 {project && <ProjectDetails data={project} />}
             </div>
-        </AsyncContent>
+        </AsyncState>
     );
 };
 

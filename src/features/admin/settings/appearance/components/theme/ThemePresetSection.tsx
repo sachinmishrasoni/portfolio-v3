@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 
 import ThemePresetCard from "./ThemePresetCard";
 import { ThemePreset } from "../../themes/theme.types";
@@ -70,7 +70,7 @@ export default function ThemePresetSection({
     }, [deleteTheme, selectedThemeId]);
 
     return (
-        <section className="space-y-4">
+        <section className="overflow-hidden rounded-xl border bg-card text-card-foreground p-3 space-y-4">
             {/* Section Heading */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0">
@@ -86,7 +86,6 @@ export default function ThemePresetSection({
                     variant="outline"
                     type="button"
                     onClick={() => router.push("/admin/settings/themes/create")}
-                    // className="inline-flex items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
                     startIcon={<Plus size={18} />}
                 >
                     Create Theme
@@ -118,6 +117,19 @@ export default function ThemePresetSection({
                     </p>
                 </div>
             )}
+
+            <div className="flex items-center justify-center">
+                <Button
+                    size="xs"
+                    variant="secondary"
+                    type="button"
+                    onClick={() => router.push("/admin/settings/themes")}
+                    endIcon={<ArrowRight size={18} />}
+                    className="rounded-full"
+                >
+                    See All Themes Presets
+                </Button>
+            </div>
         </section>
     );
 }

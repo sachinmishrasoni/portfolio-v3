@@ -4,7 +4,6 @@
 import { useRouter, useParams } from "next/navigation";
 import { toast } from "sonner";
 import PageHeader from "@/components/common/PageHeader";
-import AsyncContent from "@/components/common/AsyncContent";
 import ProjectForm from "@/features/admin/projects/components/form/ProjectForm";
 
 import {
@@ -20,6 +19,7 @@ import type {
 import { mapProjectFormToInput } from "@/features/admin/projects/components/form/project-form.utils";
 import { useProject } from "@/features/admin/projects/hooks/projects.queries";
 import { useUpdateProject } from "@/features/admin/projects/hooks/projects.mutations";
+import { AsyncState } from "@/components/common/states";
 
 const EditProjectPage = () => {
     const router = useRouter();
@@ -202,7 +202,7 @@ const EditProjectPage = () => {
 
 
     return (
-        <AsyncContent
+        <AsyncState
             isLoading={isLoading}
             isError={isError}
             error={error}
@@ -225,7 +225,7 @@ const EditProjectPage = () => {
                     />
                 </div>
             )}
-        </AsyncContent>
+        </AsyncState>
     );
 };
 

@@ -70,7 +70,7 @@ export default function LiveThemePreview({ theme }: LiveThemePreviewProps) {
     return (
         <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
             {/* Preview Header */}
-            <div className="flex items-center justify-between gap-3 px-4 pt-4">
+            <div className="flex items-center justify-between gap-3 px-3 pt-4">
                 <div className="min-w-0">
                     <h3 className="text-sm font-semibold">Live Preview</h3>
                     <p className="truncate text-xs text-muted-foreground">

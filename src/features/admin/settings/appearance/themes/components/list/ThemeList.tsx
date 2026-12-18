@@ -19,6 +19,7 @@ import type { ThemePreset } from "../../theme.types";
 // import { useDeleteTheme } from "../../hooks/themes.mutations";
 import { formatDate } from "@/lib/utils/date.utils";
 import { useDeleteThemeMutation } from "../../hooks/theme.mutations";
+import { useAppearanceSettings } from "../../../hooks/useAppearanceSettings";
 import ThemeColorCell from "./cells/ThemeColorCell";
 import ThemeStatusCell from "./cells/ThemeStatusCell";
 import DefaultThemeCell from "./cells/DefaultThemeCell";
@@ -43,6 +44,8 @@ const ThemeList = ({ themes, loading }: ThemeListProps) => {
     });
 
     const { mutateAsync: deleteTheme, isPending: isDeleting } = useDeleteThemeMutation();
+    const { data: settings } = useAppearanceSettings();
+    const selectedThemeId = settings?.appearance.activeThemeId ?? "";
 
     // View Theme
     const handleView = useCallback((theme: ThemePreset) => {
@@ -62,6 +65,18 @@ const ThemeList = ({ themes, loading }: ThemeListProps) => {
     // Delete Theme
     const handleDelete = useCallback(
         async (theme: ThemePreset) => {
+            // Prevent deleting the selected theme
+            if (theme.id === selectedThemeId) {
+                toast.warning("You cannot delete the currently selected theme. Select another theme first.");
+                return;
+            }
+
+            // Prevent deleting the default theme
+            if (theme.isDefault) {
+                toast.warning("Default theme cannot be deleted.");
+                return;
+            }
+
             const confirmed = await alert.confirm({
                 title: "Delete Theme?",
                 description: `Are you sure you want to delete "${theme.name}"? This action cannot be undone.`,
@@ -76,10 +91,14 @@ const ThemeList = ({ themes, loading }: ThemeListProps) => {
                 toast.success("Theme deleted successfully.");
             } catch (error) {
                 console.error("Delete theme failed:", error);
-                toast.error("Failed to delete theme.");
+                toast.error(
+                    error instanceof Error
+                        ? error.message
+                        : "Failed to delete theme."
+                );
             }
         },
-        [deleteTheme]
+        [deleteTheme, selectedThemeId]
     );
 
     // Add Theme

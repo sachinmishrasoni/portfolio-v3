@@ -23,7 +23,7 @@ export default function ThemeTab({
     const selectedThemeId = watch("activeThemeId");
 
     return (
-        <div className="space-y-7">
+        <div className="space-y-5">
             <ThemeModeSection
                 value={themeMode}
                 onChange={(mode) =>
